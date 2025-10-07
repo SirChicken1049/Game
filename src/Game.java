@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 public class Game {
     public Game() {
         levelOne = new Level();
@@ -21,5 +23,31 @@ public class Game {
     }
     public void makeBonus() {
         bonus = true;
+    }
+
+    public int getScore() {
+        int points = 0;
+        if (levelOne.goalReached()) {
+            points += levelOne.getPoints();
+            if (levelTwo.goalReached()) {
+                points += levelTwo.getPoints();
+                if (levelThree.goalReached()) {
+                    points += levelThree.getPoints();
+                    }
+                }
+            }
+        if (isBonus()) {
+            points *= 3;
+        }
+        return points;
+    }
+    public void play() {
+        System.out.println("Enter the number of points.");
+        Scanner s = new Scanner(System.in);
+        levelOne.setPoints(s.nextInt());
+        levelOne.reachGoal();
+        int max = 0;
+        while (num > 0)
+            play();
     }
 }
