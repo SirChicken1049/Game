@@ -46,8 +46,17 @@ public class Game {
         Scanner s = new Scanner(System.in);
         levelOne.setPoints(s.nextInt());
         levelOne.reachGoal();
+    }
+    public int playmanytimes(int num){
         int max = 0;
-        while (num > 0)
+        while (num > 0) {
             play();
+            int score = getScore();
+            if (score > max) {
+                max = score;
+                num--;
+            }
+        }
+        return max;
     }
 }
